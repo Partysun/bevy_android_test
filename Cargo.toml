@@ -1,0 +1,24 @@
+[package]
+name = "bevy_android_test"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "0.18.0", features = ["android-game-activity"] }
+
+[lib]
+name = "bevy_android_test"
+path = "src/lib.rs"
+crate-type = [
+  "staticlib",
+  "cdylib",    # needed for Android
+  "rlib",      # rlib needed for running locally
+]
+
+[[bin]]
+name = "bevy_android_test"
+path = "src/main.rs"
+
+[package.metadata.android.sdk]
+target_sdk_version = 31
+min_sdk_version = 29
